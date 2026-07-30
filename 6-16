@@ -1,0 +1,22 @@
+#include <iostream>
+using namespace std;
+
+void rotate(int a[], int n, int k) {
+    if (n <= 0) return;
+    k = k % n;
+    if (k < 0) k += n;
+    int temp[100];
+    for (int i = 0; i < n; i++) {
+        temp[(i + k) % n] = a[i];
+    }
+    for (int i = 0; i < n; i++) {
+        a[i] = temp[i];
+    }
+}
+
+int main() {
+    int arr[] = {22, 33, 44, 55, 66, 77, 88, 99};
+    rotate(arr, 8, 3);
+    for (int i = 0; i < 8; i++) cout << arr[i] << " ";
+    return 0;
+}
